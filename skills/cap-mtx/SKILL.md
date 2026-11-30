@@ -151,14 +151,14 @@ The sidecar is a dedicated Node.js app at `mtx/sidecar/` that runs the MTX servi
   "name": "myapp-mtx",
   "version": "0.0.0",
   "dependencies": {
-    "@sap/cds": "^9",
-    "@cap-js/hana": "^2",
-    "@sap/cds-mtxs": "^3",
+    "@sap/cds": "^10",
+    "@cap-js/hana": "^3",
+    "@sap/cds-mtxs": "^4",
     "@sap/xssec": "^4",
     "express": "^4"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^2"
+    "@cap-js/sqlite": "^3"
   },
   "scripts": {
     "start": "cds-serve"
