@@ -29,16 +29,16 @@ attention, not your token budget, is the scarce resource.
 | # | Stage | What happens | Hand off to |
 |---|-------|--------------|-------------|
 | 1 | **Rough idea** | Turn a vague pitch into a crisp problem statement, actors, and the core "thing" the app manages | — (this skill) |
-| 2 | **Domain model** | Model entities, aspects, associations/compositions in CDS, then generate test data | `cap-developer` → `references/cds-modeling.md` + `references/sample-data.md` |
-| 3 | **Services** | Expose domain via service projections shaped for consumers | `cap-developer` → `references/cds-modeling.md` |
-| 4 | **Constraints** | Add validation, mandatory/readonly, computed values — declaratively first | `cap-developer` → `references/declarative.md` |
-| 5 | **Custom handlers** | Only where annotations can't express it — write the test first, then before/on/after logic | `cap-developer` → `references/custom-logic.md` + runtime file |
-| 6 | **Plugins** | Add capabilities via `cds add` / cap-js plugins (db, remote services, audit-log, …) | `cap-add-remote-service`, or inline |
+| 2 | **Domain model** | Model entities, aspects, associations/compositions in CDS, then generate test data | `cap-developer` → [modeling](../cap-developer/references/cds-modeling.md) + [sample data](../cap-developer/references/sample-data.md) |
+| 3 | **Services** | Expose domain via service projections shaped for consumers | `cap-developer` → [modeling](../cap-developer/references/cds-modeling.md) |
+| 4 | **Constraints** | Add validation, mandatory/readonly, computed values — declaratively first | `cap-developer` → [declarative reference](../cap-developer/references/declarative.md) |
+| 5 | **Custom handlers** | Only where annotations can't express it — write the test first, then before/on/after logic | `cap-developer` → [custom logic](../cap-developer/references/custom-logic.md) + runtime file |
+| 6 | **Plugins** | Add capabilities via `cds add` / cap-js plugins (db, remote services, audit-log, …) | [cap-add-remote-service](../cap-add-remote-service/SKILL.md), or inline |
 | 7 | **MCPs / Agents** | Expose or consume the app through MCP servers / agent tooling | — (this skill) |
-| 8 | **Authentication / Authorization** | `@requires` / `@restrict`, roles, instance-based access | `cap-developer` → `references/declarative.md` (auth) + inline |
+| 8 | **Authentication / Authorization** | `@requires` / `@restrict`, roles, instance-based access | `cap-developer` → [authorization](../cap-developer/references/declarative.md#authorization--requires--restrict) + inline |
 | 9 | **Shipment** | Package and deploy: HANA, xsuaa, approuter, mta/helm, CF/Kyma | — (this skill) |
 | 10 | **Operations** | Run it: observability, troubleshooting, keeping it healthy | — (this skill) |
-| 11 | **Improvements / Upgrades** | Iterate the model, bump CDS versions | `cap-upgrade` + inline |
+| 11 | **Improvements / Upgrades** | Iterate the model, bump CDS versions | [cap-upgrade](../cap-upgrade/SKILL.md) + inline |
 
 Stages are a **map, not a track**. Real projects loop back — adding a service reveals a missing
 entity; security reveals a missing constraint. That's expected.
@@ -47,9 +47,8 @@ entity; security reveals a missing constraint. That's expected.
 
 ### Start with the menu
 
-Whenever this skill activates, first establish your CAP documentation source: prefer the CAP
-MCP server if it's available (it's the richest source of truth for CAP APIs), and otherwise
-fall back to capire's LLM docs rather than guessing (see "Documentation source" below).
+Whenever this skill activates, first establish your CAP documentation source by following
+[Documentation source](#documentation-source) below.
 If the developer already chose a stage, acknowledge it and start there. Otherwise show the
 eleven-stage menu using the host's interactive question tool (`question` in OpenCode,
 `AskUserQuestion` in Claude Code), or a plain-text question if no such tool is available.
@@ -94,27 +93,30 @@ specialists are authoritative and kept up to date. Your job at those stages is t
 developer oriented (why we're here, what we decided last stage) and then let the specialist do
 the domain work. When a stage has no dedicated skill, use the inline guidance below.
 
+Resolve the links below relative to this skill's directory. **Read and follow the referenced
+instructions before doing the corresponding work; merely linking to them is not enough.** Load the matching
+[Node.js](../cap-developer/references/nodejs.md) or
+[Java](../cap-developer/references/java.md) reference when runtime-specific work is needed.
+If a specialist or reference is unavailable, say so and consult the official CAP documentation
+using the documentation-source policy below. If neither is accessible, ask the developer for
+the missing source rather than guessing or silently installing anything.
+
 **After the domain model (stage 2), always generate test data before moving on.** Realistic
 sample data makes every later stage tangible — services return real rows, constraints and
 security rules can be exercised, and `cds watch` shows something meaningful instead of empty
-collections. Follow `cap-developer`'s sample-data workflow (`references/sample-data.md`). Check the
-**CDS DK version before generating data**: use **10.2 or later** for
-`cds add data --records <n> --keys-only`, which preserves managed association foreign keys,
-including composition backlinks, and emits all enum code-list keys. In DK 10.1, ordinary
-foreign-key columns are left empty; upgrade or populate them by copying existing target keys.
-Keep generated UUID primary keys and valid foreign-key references stable, then fill the remaining
-content columns with meaningful domain data. Verify code-list keys and localized rows, special
-relationships, and business rules; generated keys do not ensure valid dates, currencies, or states.
-Never invent unrelated UUIDs for foreign keys. Then point the
+collections. Load and follow the [sample-data workflow](../cap-developer/references/sample-data.md),
+including its DK version checks, generation recipe, reference integrity and business-rule validation.
+Then point the
 developer at the generated CSVs (e.g. ``db/data/<namespace>-Books.csv``) and confirm the data
 looks right in `cds watch` before continuing.
 
 ## Documentation source
 
-Follow `cap-developer`'s **"Documentation source"** section — it's the single source of truth
-for this: prefer the CAP MCP server when present, and otherwise fall back to capire's LLM docs
-(`llms.txt`, `llms-full.txt`, `sitemap.md`, and the append-`.md` / `Accept: text/markdown` page
-trick). Never guess URLs or invent APIs, and don't treat CAP docs as a Fiori/SAPUI5 reference.
+Read and follow `cap-developer`'s
+[Documentation source](../cap-developer/SKILL.md#documentation-source) section for source selection,
+MCP fallbacks and version caveats. If that file is unavailable, start with the official index at
+<https://cap.cloud.sap/docs/llms.txt> and follow its links rather than guessing URLs or APIs.
+CAP documentation is not a complete Fiori/SAPUI5 reference.
 
 ## Inline guidance for gap-fill stages
 
@@ -179,99 +181,50 @@ Goal: layer access control declaratively before reaching for code. Sequence:
    users in `.cdsrc.json` or `package.json`; XSUAA scaffolding is not required for local mock
    authentication. For production, choose XSUAA or IAS and add the corresponding feature.
    Confirm the intended strategy before wiring anything.
-2. **Authorization, declarative first** — protect services/entities with `@requires: 'role'` and
-   fine-grained rules with `@restrict: [{ grant, to, where }]`. Instance-based restrictions
-   (`where: 'createdBy = $user'`) cover most row-level cases without a handler.
-3. **Only then, code** — instance-level checks that can't be expressed declaratively go in a
-   `before` handler that rejects early.
+2. **Authorization, declarative first** — load and follow
+   [Authorization — `@requires` / `@restrict`](../cap-developer/references/declarative.md#authorization--requires--restrict),
+   including role configuration, protection of entities/actions/functions, direct-DB limitations
+   and the boundary for custom checks.
 
-Declare role names in CDS annotations and local test-user configuration, rather than hardcoding
-identity checks in handlers. Keep credentials and tenant-specific identities out of source code.
-Protect every exposed entity and action/function as appropriate; a custom handler reading the DB
-directly does not inherit a service entity's authorization checks. For the annotation details,
-lean on `cap-developer`'s `references/declarative.md` (`@restrict`/`@requires` section) and verify
-specifics against the CAP docs (MCP or capire). Match the depth to the app — a demo doesn't need production IAS wiring.
+Match the depth to the app — a demo doesn't need production IAS wiring.
 
 ### Stage 4 — Constraints (declarative-first reminder)
 
-This stage mostly delegates to `cap-developer`'s `references/declarative.md` ("Declarative First"
-table — `@assert.*`, `@mandatory`, `@readonly`, calculated elements). Your conductor job is to work
-through the hard rules captured in stage 1 and turn each into the leanest declarative form.
+Load and follow the [declarative reference](../cap-developer/references/declarative.md) before
+implementing constraints: its annotation table, assertion expressions/examples and inversion
+warnings, compiler-flag caveat, and validation-scope checks own the technical rules.
 
-Before writing *any* logic for a rule, ask explicitly: **can this be expressed declaratively?**
-Most rules people reach for handlers on are actually annotations — a value range is
-`@assert.range`, a required field is `@mandatory`, a format is `@assert.format`, an allowed set
-is an enum with `@assert.range` enforcement, a derived value is a
-calculated element, and a huge range of conditional and cross-field rules fit
-`@assert: (case when … end)` (see below). A handler
-is the *last* resort, justified only when you can name the specific reason no annotation fits
-(e.g. an external call, a side effect, or action-specific validation that the available
-annotations don't cover). A DB lookup alone is not a reason: `@assert` can query associated rows.
-Declarative constraints centralize validation in the generic runtime and selected annotations
-also contribute UI metadata. Verify their scope for the chosen runtime/version and write paths:
-a parent constraint does not automatically run when only a child is written, or vice versa.
-Draft writes can persist invalid data with validation messages so users can correct it later.
-When you do fall back to code, say why in one line so the developer
-can sanity-check the call. Confirm the full constraint list with the developer before implementing.
-
-**Don't underestimate `@assert: (case when … end)`** — it's the workhorse that eliminates most
-"I need a handler for this" cases. Write a SQL-style `case` expression that returns an **error
-message or i18n key when a rule is violated**, and **null when the row is valid**. Omitting
-`else` yields null when no `when` branch matches. Do not use a bare Boolean assertion or return
-the field's value as if this were a truth test. Examples:
-
-- **Conditionally required field** — when resolved, `resolvedAt` must be set:
-  `@assert: (case when status = 'resolved' and resolvedAt is null then 'ASSERT_RESOLVED_AT_REQUIRED' end)`
-- **Field-vs-field comparison** — end must not precede start:
-  `@assert: (case when endDate < startDate then 'ASSERT_ENDDATE_BEFORE_STARTDATE' end)`
-- **Value depends on another field** — a discount is only valid on sale items:
-  `@assert: (case when discount > 0 and (onSale is null or onSale = false) then 'ASSERT_DISCOUNT_REQUIRES_SALE' end)`
-
-The key mental shift: reach for `case when` *before* concluding a rule is "too complex for
-annotations." It can reference any elements on the *same* entity and use the usual comparison,
-boolean, and null operators. It can also compare with associated entities through path expressions
-and inspect related sets using `exists` with infix filters. It cannot call an external service
-or perform arbitrary asynchronous application work. Put the error message or plain i18n key in
-the `then` branch; resolve keys from `_i18n/messages.properties`. Handle null explicitly in
-conditional-required checks, and use `@mandatory` for unconditionally required fields.
-The exact expression syntax for a tricky rule is easy to get subtly wrong — confirm it against
-the CAP docs (MCP or capire; search
-`@assert expression case when`) or `cap-developer`'s `references/declarative.md` rather than
-guessing, and, per stage 5, prove it with a quick test.
-
-**Common inversion mistake:** a bare comparison such as `(endDate >= startDate)` returns a
-non-null Boolean for both true and false, so both are treated as errors. Returning `resolvedAt`
-when resolved rejects rows with a timestamp while accepting a missing one. Detect the violation
-in `when` and return the message or i18n key in `then`.
-
-No feature flag is needed to enable supported `@assert` validation. In CDS 10.2,
-`cds.features.compile_for_assert` is an optional compiler pass for collecting/merging assertions
-along projection chains, not a runtime validation switch. That pass expects `case … end`
-expressions. See the official [Constraints guide](https://cap.cloud.sap/docs/guides/services/constraints).
+Your conductor job is to work through the hard rules captured in stage 1. Before writing
+logic for a rule, ask explicitly: **can this be expressed declaratively?** Map each rule to
+the leanest supported form, verify tricky syntax against the CAP docs, and prove it with a
+quick test. When code is necessary, follow the
+[handler boundary](../cap-developer/references/custom-logic.md#when-a-handler-is-justified) and
+say why in one line so the developer can sanity-check the call. Confirm the full constraint
+list with the developer before implementing.
 
 ### Stage 5 — Custom handlers (test-driven)
 
-You only arrive here for logic that the available declarative features don't cover (see stage 4)
-— custom action/function implementations, side effects, external calls, or validation that needs
-a specific event boundary. Before implementing lifecycle actions, follow the "Status-transition
-flows" section in `cap-developer`'s `references/declarative.md`; associated-row lookups alone do
-not justify a handler. Because these are the
-riskiest, least-generic parts of the app, build them **test-first**:
+You only arrive here for logic that the available declarative features don't cover (see stage 4).
+
+First load [custom logic](../cap-developer/references/custom-logic.md) and the matching runtime
+reference to establish whether a handler is justified and how to implement it. For lifecycle
+actions, also follow [Status-transition flows](../cap-developer/references/declarative.md#status-transition-flows)
+before adding custom logic. Because handlers are the riskiest, least-generic parts of the app,
+build them **test-first**:
 
 1. **Write the test before the handler.** Capture the behaviour the developer described as an
    executable expectation — the request in, the expected result or rejection out (status code and
    message for `before` validations, returned data for `on` actions, the emitted event or side
    effect for `after`). Use `cds.test` (see `cap-developer`'s runtime reference —
-   `references/nodejs.md` / `references/java.md` — for the exact Node/Java shape). Search the MCP
+   [Node.js](../cap-developer/references/nodejs.md) / [Java](../cap-developer/references/java.md)
+   — for the exact Node/Java shape). Search the MCP
    docs if you're unsure of the current testing API rather than guessing.
 2. **Run it and inspect the result.** For missing behavior, the test must fail for the intended
    business reason, not missing actions, invalid fixture IDs, authentication, or setup errors.
    If it already passes, check whether annotations or existing handlers satisfy the contract;
    do not add redundant code merely to force a red-then-green sequence.
-3. **Implement the handler** in the right phase (`before` for early validation/rejection, `on` for
-   custom actions/functions, `after` for side effects), following `cap-developer`'s
-   `references/custom-logic.md` and its runtime file. Don't reimplement what the generic provider
-   already does, and rely on CAP's intrinsic transactions.
+3. **Implement the handler** following the loaded custom-logic and runtime references for
+   phase selection, generic-provider boundaries and transaction handling.
 4. **Run the tests again until green.** For validation, cover both a rejected request and an
    allowed request, including the expected state/result, so an unconditional rejection cannot
    pass the suite. Use valid, isolated fixtures. Then show the developer the changed files and
@@ -285,10 +238,10 @@ testing.
 
 ### Stage 6 — Plugins (routing)
 
-Plugins add capabilities incrementally via `cds add <feature>` or cap-js community plugins. Route
-to the right place:
+Load `cap-developer`'s [Project setup rules](../cap-developer/SKILL.md#project-setup-rules)
+for incremental feature scaffolding. Route to the right place:
 
-- Consuming an external/remote service → load `cap-add-remote-service`.
+- Consuming an external/remote service → load [cap-add-remote-service](../cap-add-remote-service/SKILL.md).
 - Persistence (`hana`, `postgres`, `sqlite`), messaging/events, `audit-logging`, `attachments`,
   `notifications`, etc. → `cds add <feature>`; search the CAP docs (MCP or capire) for the current feature list,
   the correct annotations, and configuration before wiring anything.
@@ -301,8 +254,9 @@ Goal: get the app deployable, adding production concerns only as the target dema
 outside-in and confirm the target first (Cloud Foundry vs. Kyma, single- vs. multi-tenant),
 because it decides everything downstream.
 
-- Add production features incrementally with `cds add`: `hana` for persistence, `xsuaa` (or IAS)
-  for auth, `approuter` for the UI/entry, `mta` (CF) or `helm` (Kyma) for packaging.
+- For production feature scaffolding, load and follow
+  [Project setup rules](../cap-developer/SKILL.md#project-setup-rules); select persistence,
+  authentication, UI/entry and packaging features for the agreed target.
 - Search the CAP docs (MCP or capire) for the current, target-specific deployment steps and required
   configuration before running commands — deployment tooling and recommended defaults shift
   between releases, so verify rather than trusting memory.
@@ -331,9 +285,9 @@ a local/demo app needs almost nothing here.
 Goal: iterate safely on a working app.
 
 - **Model/quality improvements** — revisit the domain model and services against the conventions
-  in `cap-developer` (`references/cds-modeling.md` — projection shaping, reuse aspects, association
+  in `cap-developer` ([modeling reference](../cap-developer/references/cds-modeling.md) — projection shaping, reuse aspects, association
   vs. composition); make one focused change at a time and re-verify with `cds watch`.
-- **Version upgrades** — to bump the CDS version, load `cap-upgrade` and follow it; it drives the
+- **Version upgrades** — to bump the CDS version, load [cap-upgrade](../cap-upgrade/SKILL.md) and follow it; it drives the
   `cds upgrade` CLI and handles major-version jumps.
 
 Prioritise with the developer — improvements are open-ended, so agree on the one or two highest-
