@@ -125,4 +125,4 @@ D) @Capabilities.Updatable
   and suggest a nearby topic you can cover well.
 - After the quiz, point the user at the matching skill for a deeper dive — e.g.
   `cap-developer` or `cap-cds-review` for modeling, `cap-messaging` for events,
-  `cap-cql` for queries.
+  the canonical Capire HCQL/Core QL guides for client queries.

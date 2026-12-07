@@ -7,8 +7,6 @@ A shared library of reusable **skills**, **agents**, and **prompts**. Compatible
 | [cap-guided-dev](skills/cap-guided-dev/SKILL.md)                 | Guided, step-by-step dev flow one stage at a time  |
 | [cap-developer](skills/cap-developer/SKILL.md)                   | Expert guidance for building and CAP apps          |
 | [cap-inner-loop](skills/cap-inner-loop/SKILL.md)                 | Test-drive CAP services locally                    |
-| [cap-hcql](skills/cap-hcql/SKILL.md)                             | Consume CAP services through HCQL endpoints        |
-| [cap-cql](skills/cap-cql/SKILL.md)                               | Use CQL to read and write data from CAP services   |
 | [cap-check-setup](skills/cap-check-setup/SKILL.md)               | Check and validate a CAP dev environment           |
 | [cap-troubleshooting](skills/cap-troubleshooting/SKILL.md)       | Diagnose and troubleshoot a CAP application        |
 | [cap-upgrade](skills/cap-upgrade/SKILL.md)                       | Stay up to date with CAP's latest versions         |
