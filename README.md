@@ -124,6 +124,14 @@ installations across discovery paths unless you deliberately want an override.
 See [OpenCode skills](https://opencode.ai/docs/skills) and
 [Claude Code skills](https://code.claude.com/docs/en/skills) for current discovery rules.
 
+## Optional OpenCode Agents
+
+[CAPNodeDeveloper and CAPJavaDeveloper](agents/README.md) are OpenCode V2 primary-agent
+templates that read and follow `cap-developer` and its runtime/topic references.
+Install agents separately from skills; the skills CLI and plugin instructions above
+do not install these templates. See the agent guide for discovery paths, companion
+skills, permissions and migration notes.
+
 ## Support, Feedback, Contributing
 
 This project is open to feature requests/suggestions, bug reports etc. via [GitHub issues](https://github.com/capire/skills/issues). Contribution and feedback are encouraged and always welcome. For more information about how to contribute, the project structure, as well as additional contribution information, see our [Contribution Guidelines](CONTRIBUTING.md).
