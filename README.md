@@ -9,7 +9,7 @@ Curated set of skills helping AI coding agents build and maintain [CAP](https://
 | cap-development                                  | build, extend, review; compact capability map |
 | [cap-inner-loop](skills/cap-inner-loop/SKILL.md) | discover and manage local servers             |
 | [cap-testing](skills/cap-testing/SKILL.md)       | small observable-contract tests               |
-| cap-integration                                  | integrate external systems                    |
+| [cap-integration](skills/cap-integration/SKILL.md)  | integrate external systems                    |
 | [cap-diagnostics](skills/cap-diagnostics/SKILL.md)  | diagnosis plus setup checks                   |
 | [cap-upgrade](skills/cap-upgrade/SKILL.md)          | migration/report workflow                     |
 
