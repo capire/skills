@@ -11,7 +11,7 @@ Curated set of skills helping AI coding agents build and maintain [CAP](https://
 | [cap-testing](skills/cap-testing/SKILL.md)       | small observable-contract tests               |
 | cap-integration                                  | integrate external systems                    |
 | cap-diagnostics                                  | diagnosis plus setup checks                   |
-| cap-upgrade                                      | migration/report workflow                     |
+| [cap-upgrade](skills/cap-upgrade/SKILL.md)          | migration/report workflow                     |
 
 ## Installation
 
