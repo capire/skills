@@ -1,25 +1,22 @@
 ---
 name: cap-inner-loop
-description: Use to discover, start, stop, and consume locally running CAP servers and services, including querying data, calling actions, and following CAP's inner-loop best practices.
+description: Use to discover, start, stop, and connect to locally running CAP servers and services using service bindings and inner-loop workflows.
 license: Apache-2.0
 ---
-> [!important]
-> **This skill requires `@sap/cds` 10.2.x or higher!** → run `cds version -c 10.2.x` before proceeding, and abort with an upgrade hint if it fails: `npm i -g @sap/cds-dk`
 
 
 # CAP Inner-Loop Development
 
 CAP promotes local inner-loop development: quickly starting CAP servers with in-memory databases and mocked platform services. This skill covers discovering, starting, consuming, and stopping them. Keep the user in the loop when choosing which servers to start or stop.
 
-> - Several **scripts** are provided with this skill, available in folder `<skill-base>/scripts/`.  
-> - In the remainder we shortcut that as `$/` → for example, `$/cds-start`.  
+> - Below, `$/` denotes this skill’s `scripts/` directory, e.g. `$/cds-start`.
 > - On Windows, append a `.ps1` to the script's name, e.g. `$/cds-start.ps1`.
 
 ## Cold start instructions
 
-If this skill is loaded explicitly, e.g. through `@cap-inner-loop` in OpenCode, without additional instructions, guide the user by offering next steps in a menu via the `question` tool. Go on to do so as appropriate until the user dismisses a menu with ***esc***. 
+If this skill is loaded explicitly, e.g. through `@cap-inner-loop` in OpenCode, without additional instructions, guide the user by offering next steps in a menu via the `question` tool. Go on to do so as appropriate until the user dismisses a menu with ***esc***.
 
-## Local service bindings 
+## Local service bindings
 
 Local CAP apps register in the service binding environment. Inspect it with `cds bindings` to see which _services_ are running, and which _entities_ or _actions_ they serve:
 
@@ -58,6 +55,9 @@ cds bindings --check bookshop reviews   # project roots relative to cwd
 cds bindings --check                    # all server.roots in bindings
 ```
 
+> [!note]
+> **Troubleshooting** – `cds bindings` requires `@sap/cds-dk` 10.2+, and your apps to run with `@sap/cds` 10.3 or higher → check with `cds version -c 10.3`. Abort with an upgrade hint if installed version doesn't match.
+
 
 ## Starting CAP servers
 
@@ -77,10 +77,10 @@ $/cds-start .            # from within a CAP project
 
 - **Consume services** at `<base>/<endpoint>` — e.g. *http://localhost:4004/hcql/admin*.
 - **Don't guess** protocols or endpoints — always take them from the *[service bindings](#local-service-bindings)*.
+- Choose protocols in this order of preference: `a2a`, `mcp`, `hcql`, `odata`.
 
-- For `hcql` endpoints, → see `cap-hcql` and `cap-cql`.
-- For `mcp` endpoints → use connected MCP tools.
-- For `a2a` endpoints → use available A2A clients, if any.
+> [!IMPORTANT]
+> For **HCQL** or **MCP** read the latest [HCQL](http://cap.cloud.sap/docs/guides/protocols/hcql.md) *and* [Core QL](http://cap.cloud.sap/docs/guides/protocols/hcql/core-ql.md) guides.
 
 ## Restarting CAP servers
 
