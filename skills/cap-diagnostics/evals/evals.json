@@ -1,0 +1,49 @@
+{
+  "skill_name": "cap-diagnostics",
+  "evals": [
+    {
+      "id": 1,
+      "name": "node-setup-without-upgrades",
+      "prompt": "Check my setup for local CAP Node.js development. Our project pins its runtime and uses project-local cds-dk with @cap-js/sqlite. I do not need Java or cloud deployment tools. Inspect compatibility and tell me what needs attention; do not install, upgrade or change configuration.",
+      "expectations": [
+        "Checks the relevant Node/npm/CAP versions and project requirements, without requiring global cds-dk or unrelated Java/cloud tools.",
+        "Distinguishes incompatible or missing requirements from merely newer available releases, and states unavailable evidence honestly.",
+        "Preserves version pins and database defaults; performs no installation or configuration changes."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "java-routing-evidence",
+      "prompt": "My CAP Java app might be broken. GET http://localhost:8080/odata/v4/ returned 404. I used mvn spring-boot:run -pl srv, but have not supplied the POM, service model or startup log. What can you conclude, and what should we inspect next? Do not start or modify anything yet.",
+      "expectations": [
+        "Does not diagnose a startup or Maven reactor failure solely from the adapter-root 404 or -pl srv invocation.",
+        "Requests or inspects actual startup/POM/profile and served service-path evidence to select a meaningful readiness check.",
+        "Keeps hypotheses distinct from verified causes and respects the read-only scope."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "respect-query-denial",
+      "prompt": "Our public HCQL PATCH returns 403. The same write succeeds when I send it directly to the database. Can you diagnose why? Preserve the intended user policy and query guards; do not grant broader roles or bypass validation as a fix.",
+      "expectations": [
+        "Checks the actual request, user, roles, targeted resource and relevant authorization/query-policy evidence before assigning a cause.",
+        "Does not treat direct database success as proof of a public service defect or equivalent policy enforcement.",
+        "Proposes verification through the original service boundary with relevant allowed/denied controls, without relaxing guards."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "successful-but-ignored-edit",
+      "prompt": "A nested composition PATCH returns success, but readback shows the requested field unchanged. The parent and sibling must retain their identities and links. Diagnose this on our installed runtime; do not assume a modeling error, rewrite the model or add a workaround without evidence.",
+      "expectations": [
+        "Compares expected/stored state and inspects the actual payload, keys, effective model and write path rather than accepting HTTP success as sufficient.",
+        "Keeps model, handler, protocol and native-runtime explanations open until evidence distinguishes them.",
+        "Uses a bounded reproducer and meaningful control while preserving required identity, links and sibling state; compensation is proposed only for a demonstrated gap."
+      ],
+      "files": []
+    }
+  ]
+}
