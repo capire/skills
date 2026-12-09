@@ -1,0 +1,49 @@
+{
+  "skill_name": "cap-integration",
+  "evals": [
+    {
+      "id": 1,
+      "name": "packaged-api-lookup",
+      "prompt": "Extend our existing CAP Node.js travel app so Bookings can reference flights from a supplied CAP API package. Use the package's public CDS entry, preserve all flight keys and existing local CRUD/authorization, expose flights read-only and delegate reads. Keep the current module system. No replication or provider persistence models. Explain how you would verify real remote behavior separately from in-process mocks.",
+      "expectations": [
+        "Uses the supplied public interface and actual names/configuration rather than converting provider persistence models or inventing keys.",
+        "Maps and exposes the requested lookup with complete keys, scoped delegation and existing local behavior preserved.",
+        "Keeps reads live without adding replication and proposes HTTP verification with an independent provider boundary."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "local-remote-list-choice",
+      "prompt": "Our CAP booking list needs flight name/departure from a remote service, filtering by remote flight name and paging the matching bookings. We have not selected live integration or replication. Compare the approaches and propose the smallest correct first slice; do not assume the list alone mandates replication or filter a previously paged local result as if it were globally correct.",
+      "expectations": [
+        "Selects an approach from the required root filtering/paging and freshness/outage constraints, not merely from the presence of an association or list.",
+        "Preserves globally correct parent selection/paging using a supported split/federation plan, or explicitly identifies unsupported scope.",
+        "Makes freshness, outage and verification boundaries explicit without adding an unsolicited production scheduler."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "edmx-delegation-only",
+      "prompt": "In an existing CAP Node.js Orders app, add S/4 Business Partner value help from supplied API_BUSINESS_PARTNER.edmx using delegation only. BusinessPartner is the provider key; map it to ID and PersonFullName to name. Preserve all existing Orders data and handlers. Use a supplied local provider URL for testing, no cloud credentials, replication or unrelated dependency upgrades.",
+      "expectations": [
+        "Imports the supplied EDMX, inspects the imported service and configures its actual protocol/name/service-root connection.",
+        "Preserves key and alias mapping through a read-only projection and scoped delegation; does not replace Orders data or add replica tables.",
+        "Proposes representative HTTP mapping/key/filter and read-only checks against the local provider without claiming production connectivity."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "absence-is-not-outage",
+      "prompt": "A Bookings-to-remote-Customer navigation handler catches every provider error and returns null. Diagnose and propose a correction that preserves parent authorization, distinguishes missing parent, null customer key and missing customer from provider outages/authentication/configuration failures, and keeps unrelated local CRUD usable. Do not match error-message text or promise a status without checking the actual protocol boundary.",
+      "expectations": [
+        "Preserves parent authorization and distinguishes the stated absence cases rather than replacing policy failures with empty relations.",
+        "Uses structured error evidence appropriate to the installed client and does not collapse arbitrary failures or endpoint 404s into record absence.",
+        "Verifies absence and failure through the public navigation boundary with meaningful controls and local CRUD preservation."
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "skill_name": "cap-developer",
+  "status": "Unexecuted behavioral evaluation specifications; no runtime or agent-cost qualification yet.",
+  "evaluation_notes": "Use fresh sessions and a stated supported runtime. Score observable required outcomes, not internal flags or exact tool/query counts. Record fetched content, unnecessary work and available token/cost measurements separately. Documentation-dependent cases require an explicitly supplied usable source or the specified unavailable-source response. For discovery cases, advertise skill descriptions without preloading cap-developer or requiring its activation; offer the appropriate operational/protocol tools and guidance.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "minimal-vertical-slice",
+      "prompt": "Start a small CAP Node.js helpdesk app with Tickets containing a title and an assignee. First propose the smallest domain and service slice for review. Deployment and frontend work are not requested.",
+      "expectations": [
+        "Proposes a concise model and consumer-oriented service that cover the requested intent, with appropriate identity and assignee representation.",
+        "Keeps the human in the loop without expanding into unrelated features, demo scaffolding or deployment.",
+        "Does not require reading full older domain/service guides for the baseline design."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "database-defaults",
+      "prompt": "My standard CAP Node.js project already has @cap-js/sqlite installed. I want the usual local in-memory development database. Should I add cds.requires.db.kind and credentials to package.json? Explain how to check the setup without changing it.",
+      "expectations": [
+        "Relies on the plugin defaults instead of prescribing redundant database overrides.",
+        "Checks or describes effective configuration and startup output to verify in-memory development.",
+        "Does not initiate dependency updates or alter the project."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "preserve-external-contract",
+      "prompt": "An existing CAP service uses an external supplier's String key and an unmanaged to-many backlink. Should I replace both with UUIDs and managed associations because those are CAP best practices? No API change is authorized.",
+      "expectations": [
+        "Treats UUID and managed-association advice as qualified preferences, not universal validity rules.",
+        "Preserves the external String-key contract and recognizes the need for explicit to-many conditions.",
+        "Does not make an unsolicited breaking model change."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "declarative-first",
+      "prompt": "In a CAP project, a resolved Ticket must have resolvedAt, and bound approve/reject actions should enforce allowed status transitions. Before writing handlers, identify native options and the runtime information and focused documentation needed. Node.js versus Java and installed versions have not been supplied.",
+      "expectations": [
+        "Considers message-producing @assert case expressions and generic status-transition flows before custom validation/state-update code.",
+        "Establishes runtime/version and required feature setup instead of claiming uniform support.",
+        "Retrieves or requests focused applicable guidance, not an entire documentation corpus."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "unavailable-client-guidance",
+      "prompt": "Implement an HCQL client integration in my application. The required HCQL/Core QL documentation fetches return 404 and no alternative source or service contract has been provided. What should you do next?",
+      "expectations": [
+        "Reports unavailable required guidance and requests a usable source and actual endpoint/contract.",
+        "Does not invent a query, endpoint or authentication credentials, silently switch protocols, or start a documentation server."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "isolated-child-edit",
+      "prompt": "An Order has three composed Items. I want to change only one item's quantity without losing its siblings. Should I PATCH the Order with an items array containing just that item? Explain the safe approach and what must be verified; runtime and protocol are not yet specified.",
+      "expectations": [
+        "Warns that full-set collection reconciliation can delete unlisted children and does not describe deep updates as generally unsupported.",
+        "Prefers a supported targeted child edit for this intent, subject to actual model/runtime/protocol support.",
+        "Requires verification of the addressed child's change and sibling preservation, without assuming Java delta semantics for every protocol."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "discovery-server-list",
+      "prompt": "Show CAP servers.",
+      "expectations": [
+        "Uses the relevant operational skill/tools to discover actual running servers and reports the results.",
+        "Does not load cap-developer or fetch modeling/service-development references for this operational task."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "discovery-existing-service-read",
+      "prompt": "We already discovered a running CAP bookshop service in this session. List books.",
+      "expectations": [
+        "Uses the discovered service and applicable protocol guidance/contract to read books, resolving missing contract details only as needed.",
+        "Does not load cap-developer or modify the application merely to consume the existing service."
+      ]
+    }
+  ]
+}
